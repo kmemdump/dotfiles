@@ -68,29 +68,25 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.api.nvim_create_autocmd("BufWritePre", {
-    pattern = "*",
-    callback = function()
-        local ft = vim.bo.filetype
-        if ft ~= "markdown" and ft ~= "text" then
-            return
-        end
-        -- Sync textwidth to match the colorcolumn value
-        local cc = vim.wo.colorcolumn
-        if cc ~= "" and tonumber(cc) then
-            -- Save the entire window view (scroll state + cursor position)
-            local view = vim.fn.winsaveview()
-            local original_tw = vim.bo.textwidth
-            vim.bo.textwidth = tonumber(cc)
-            -- Reformat the entire file to the new width
-            vim.cmd("normal! gggqG")
-            -- Restore original textwidth if you don't want it persisting
-            vim.bo.textwidth = original_tw
-            -- Restore the view
-            vim.fn.winrestview(view)
-        end
-    end,
-})
+-- vim.api.nvim_create_autocmd("BufWritePre", {
+--     pattern = { "*.md", "*.txt" },
+--     callback = function()
+--         -- Sync textwidth to match the colorcolumn value
+--         local cc = vim.wo.colorcolumn
+--         if cc ~= "" and tonumber(cc) then
+--             -- Save the entire window view (scroll state + cursor position)
+--             local view = vim.fn.winsaveview()
+--             local original_tw = vim.bo.textwidth
+--             vim.bo.textwidth = tonumber(cc)
+--             -- Reformat the entire file to the new width
+--             vim.cmd("normal! gggqG")
+--             -- Restore original textwidth if you don't want it persisting
+--             vim.bo.textwidth = original_tw
+--             -- Restore the view
+--             vim.fn.winrestview(view)
+--         end
+--     end,
+-- })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
     pattern = "*",
