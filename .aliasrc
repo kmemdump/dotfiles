@@ -14,6 +14,12 @@ alias fvi='vi $(fzf)'
 alias open='xdg-open'
 alias rc='source "$HOME/.bashrc"'
 
+# Replace standard ls with eza
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -lh --icons --git --group-directories-first'
+alias la='eza -lah --icons --git --group-directories-first'
+alias lt='eza --tree --level=2 --icons'
+
 fzh() {
 	history | sed 's/^[\s 0-9]*//' | fzf
 }
